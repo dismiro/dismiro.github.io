@@ -161,25 +161,77 @@ function setupPageActions() {
     });
   }
 
-  // File import
+  // File import (selective import modal or full replacement)
   const fileInput = document.getElementById('rulesFileInput');
+  let pendingImportMode = 'selective';
   if (fileInput) {
     fileInput.addEventListener('change', async (e) => {
       const file = e.target.files[0];
       if (!file) return;
+      const mode = pendingImportMode;
       try {
-        const imported = await window.rulesStore.importRulesJsonFile(file);
-        window.currentWorksRules = imported;
-        if (typeof setModalDraftRules === 'function') setModalDraftRules(imported);
-        setWorksJsonEditorValue(JSON.stringify(imported, null, 2));
-        validateWorksJsonInput();
-        renderRulesModalContent(imported);
-        if (typeof setDraftDirtyState === 'function') setDraftDirtyState(false);
-        updateStorageStatusUi();
-        showToast(`Сметные нормы из «${file.name}» успешно импортированы и сохранены.`, 'success', 'Импорт завершен');
+        if (mode === 'full') {
+          const imported = await window.rulesStore.importRulesJsonFile(file);
+          applyRulesToPage(imported, { resetDirty: true });
+          showToast(
+            `Сметные нормы из «${file.name}» полностью загружены с заменой текущего сборника.`,
+            'success',
+            'Импорт завершен'
+          );
+          return;
+        }
+
+        const readFn = (window.rulesStore && typeof window.rulesStore.readFileAsTextWithEncoding === 'function')
+          ? window.rulesStore.readFileAsTextWithEncoding
+          : (typeof readFileAsTextWithEncoding === 'function' ? readFileAsTextWithEncoding : null);
+        const text = readFn ? await readFn(file) : await file.text();
+
+        let parsed = null;
+        try {
+          parsed = JSON.parse(text);
+        } catch (parseErr) {
+          throw new Error('Некорректный JSON-синтаксис в загруженном файле.');
+        }
+
+        const currentDraft = (typeof getDraftRulesFromEditor === 'function')
+          ? getDraftRulesFromEditor()
+          : (window.currentWorksRules || window.rulesStore.getRulesSync());
+
+        if (window.rulesTransfer && typeof window.rulesTransfer.openImportModal === 'function') {
+          window.rulesTransfer.validateImportPayload(parsed);
+          window.rulesTransfer.openImportModal({
+            fileName: file.name,
+            currentRules: currentDraft,
+            incomingRules: parsed,
+            onApply: (mergedRules, summary, importedFileName) => {
+              try {
+                window.rulesStore.saveRules(mergedRules);
+                applyRulesToPage(mergedRules, { resetDirty: true });
+                const parts = [];
+                if (summary.added > 0) parts.push(`добавлено: ${summary.added}`);
+                if (summary.replaced > 0) parts.push(`заменено: ${summary.replaced}`);
+                if (summary.merged > 0) parts.push(`объединено: ${summary.merged}`);
+                const details = parts.length > 0 ? ` (${parts.join(', ')})` : '';
+                showToast(
+                  `Выборочный импорт из «${importedFileName}» успешно выполнен${details}.`,
+                  'success',
+                  'Импорт завершен'
+                );
+              } catch (saveErr) {
+                showToast('Ошибка сохранения импортированных правил: ' + saveErr.message, 'error', 'Ошибка сохранения');
+              }
+            }
+          });
+        } else {
+          // Fallback if transfer module is unavailable
+          const imported = await window.rulesStore.importRulesJsonFile(file);
+          applyRulesToPage(imported, { resetDirty: true });
+          showToast(`Сметные нормы из «${file.name}» успешно импортированы и сохранены.`, 'success', 'Импорт завершен');
+        }
       } catch (err) {
         showToast('Ошибка импорта: ' + err.message, 'error', 'Ошибка файла');
       } finally {
+        pendingImportMode = 'selective';
         e.target.value = '';
       }
     });
@@ -188,12 +240,61 @@ function setupPageActions() {
     if (btnImportDropdown) {
       btnImportDropdown.addEventListener('click', (e) => {
         e.preventDefault();
+        pendingImportMode = 'selective';
+        fileInput.click();
+      });
+    }
+
+    const btnImportFullDropdown = document.getElementById('btnImportFullRulesDropdown');
+    if (btnImportFullDropdown) {
+      btnImportFullDropdown.addEventListener('click', (e) => {
+        e.preventDefault();
+        pendingImportMode = 'full';
         fileInput.click();
       });
     }
   }
 
-  // Export
+  // Selective Export
+  const btnSelectiveExport = document.getElementById('btnSelectiveExportRules');
+  if (btnSelectiveExport) {
+    btnSelectiveExport.addEventListener('click', (e) => {
+      e.preventDefault();
+      const dropdownBtn = document.getElementById('rulesActionsDropdownBtn');
+      if (dropdownBtn && window.bootstrap && bootstrap.Dropdown) {
+        const dropdownInstance = bootstrap.Dropdown.getInstance(dropdownBtn);
+        if (dropdownInstance) dropdownInstance.hide();
+      }
+      try {
+        const currentDraft = (typeof getDraftRulesFromEditor === 'function')
+          ? getDraftRulesFromEditor()
+          : (window.currentWorksRules || window.rulesStore.getRulesSync());
+
+        if (window.rulesTransfer && typeof window.rulesTransfer.openExportModal === 'function') {
+          window.rulesTransfer.openExportModal({
+            currentRules: currentDraft,
+            defaultFilename: 'works_rules_part.json',
+            onExport: (partialRules, filename, summary) => {
+              try {
+                window.rulesStore.exportRulesJson(filename, partialRules);
+                showToast(
+                  `Файл «${filename}» выгружен (разделов: ${summary.sectionsCount}, позиций: ${summary.itemsCount}).`,
+                  'success',
+                  'Выборочный экспорт'
+                );
+              } catch (exportErr) {
+                showToast('Ошибка экспорта: ' + exportErr.message, 'error', 'Ошибка');
+              }
+            }
+          });
+        }
+      } catch (err) {
+        showToast('Ошибка подготовки экспорта: ' + err.message, 'error', 'Ошибка');
+      }
+    });
+  }
+
+  // Full Export
   const btnDownload = document.getElementById('downloadRulesBtn');
   if (btnDownload) {
     btnDownload.addEventListener('click', () => {

@@ -95,6 +95,371 @@
     color: var(--si-body-color, #334155) !important;
     border: 1px solid var(--si-border-color, #cbd5e1);
   }
+
+  /* Selective Rules Transfer Modal (Import / Export) */
+  .rt-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .rt-flex-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .rt-toolbar {
+    background-color: var(--si-tertiary-bg, #f8fafc);
+  }
+  [data-bs-theme="dark"] .rt-toolbar {
+    background-color: rgba(255, 255, 255, 0.025);
+  }
+  .rt-workspace {
+    display: flex;
+    min-height: 430px;
+    max-height: 62vh;
+    overflow: hidden;
+  }
+  .rt-sidebar {
+    width: 248px;
+    flex: 0 0 248px;
+    border-right: 1px solid var(--si-border-color, #e2e8f0);
+    background-color: var(--si-tertiary-bg, #f8fafc);
+    overflow-y: auto;
+    padding: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  [data-bs-theme="dark"] .rt-sidebar {
+    background-color: rgba(255, 255, 255, 0.02);
+  }
+  .rt-section-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.5rem;
+    border-radius: 0.375rem;
+    border: 1px solid transparent;
+    transition: background-color 0.12s ease, border-color 0.12s ease;
+  }
+  .rt-section-row:hover {
+    background-color: rgba(37, 99, 235, 0.05);
+  }
+  .rt-section-row.active {
+    background-color: rgba(37, 99, 235, 0.09);
+    border-color: rgba(37, 99, 235, 0.22);
+  }
+  .rt-section-row.rt-section-empty {
+    opacity: 0.55;
+  }
+  .rt-section-btn {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    text-align: left;
+    color: var(--si-body-color, #1e293b);
+    font-size: 0.84rem;
+    font-weight: 500;
+  }
+  .rt-section-row.active .rt-section-btn {
+    font-weight: 600;
+    color: var(--si-primary, #2563eb);
+  }
+  .rt-section-counter {
+    margin-left: auto;
+    font-size: 0.75rem;
+    color: var(--si-secondary-color, #64748b);
+    flex-shrink: 0;
+  }
+  .rt-sec-conflict-dot {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #b45309;
+    background-color: rgba(217, 119, 6, 0.14);
+    border-radius: 0.25rem;
+    padding: 0.05rem 0.35rem;
+    line-height: 1.3;
+    flex-shrink: 0;
+  }
+  [data-bs-theme="dark"] .rt-sec-conflict-dot {
+    color: #fbbf24;
+    background-color: rgba(245, 158, 11, 0.2);
+  }
+  .rt-main-pane {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .rt-pane-header {
+    padding: 0.55rem 0.9rem;
+    border-bottom: 1px solid var(--si-border-color, #e2e8f0);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+  .rt-items-scroll {
+    flex: 1 1 auto;
+    overflow-y: auto;
+  }
+  .rt-item-block {
+    border-bottom: 1px solid var(--si-border-color, #e2e8f0);
+  }
+  .rt-item-row {
+    min-height: 44px;
+    padding: 0.45rem 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    transition: background-color 0.1s ease;
+  }
+  .rt-item-row:hover {
+    background-color: rgba(148, 163, 184, 0.07);
+  }
+  .rt-item-row.is-muted {
+    opacity: 0.64;
+  }
+  .rt-expand-btn {
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    border-radius: 0.25rem;
+    background: transparent;
+    color: var(--si-secondary-color, #64748b);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+  }
+  .rt-expand-btn:hover {
+    background-color: rgba(148, 163, 184, 0.16);
+    color: var(--si-body-color, #0f172a);
+  }
+  .rt-expand-spacer {
+    width: 22px;
+    height: 22px;
+    display: inline-block;
+  }
+  .rt-item-title {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--si-body-color, #0f172a);
+    line-height: 1.25;
+  }
+  .rt-item-code {
+    font-size: 0.72rem;
+    padding: 0.08rem 0.35rem;
+    border-radius: 0.25rem;
+    background-color: var(--si-secondary-bg, #f1f5f9);
+    color: var(--si-secondary-color, #475569);
+    border: 1px solid var(--si-border-color, #cbd5e1);
+    flex-shrink: 0;
+  }
+  .rt-child-count-tag {
+    font-size: 0.73rem;
+    color: var(--si-secondary-color, #64748b);
+    flex-shrink: 0;
+  }
+  .rt-item-meta {
+    font-size: 0.76rem;
+    color: var(--si-secondary-color, #64748b);
+    line-height: 1.25;
+  }
+  .rt-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.76rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .rt-status-new {
+    color: #16a34a;
+  }
+  [data-bs-theme="dark"] .rt-status-new {
+    color: #4ade80;
+  }
+  .rt-status-conflict {
+    color: #d97706;
+  }
+  [data-bs-theme="dark"] .rt-status-conflict {
+    color: #fbbf24;
+  }
+  .rt-status-muted {
+    color: var(--si-secondary-color, #64748b);
+    font-weight: 500;
+  }
+  .rt-action-group .rt-action-btn {
+    font-size: 0.73rem;
+    padding: 0.16rem 0.48rem;
+    border: 1px solid var(--si-border-color, #cbd5e1);
+    background-color: transparent;
+    color: var(--si-secondary-color, #475569);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .rt-action-group .rt-action-btn:hover {
+    background-color: rgba(148, 163, 184, 0.12);
+    color: var(--si-body-color, #0f172a);
+  }
+  .rt-action-group .rt-action-btn.active-replace {
+    background-color: rgba(217, 119, 6, 0.15);
+    border-color: rgba(217, 119, 6, 0.45);
+    color: #b45309;
+    font-weight: 600;
+  }
+  [data-bs-theme="dark"] .rt-action-group .rt-action-btn.active-replace {
+    color: #fbbf24;
+    background-color: rgba(245, 158, 11, 0.2);
+  }
+  .rt-action-group .rt-action-btn.active-merge {
+    background-color: rgba(37, 99, 235, 0.13);
+    border-color: rgba(37, 99, 235, 0.45);
+    color: #1d4ed8;
+    font-weight: 600;
+  }
+  [data-bs-theme="dark"] .rt-action-group .rt-action-btn.active-merge {
+    color: #60a5fa;
+    background-color: rgba(59, 130, 246, 0.22);
+  }
+  .rt-action-group .rt-action-btn.active-skip {
+    background-color: var(--si-secondary-bg, #e2e8f0);
+    border-color: var(--si-border-color, #94a3b8);
+    color: var(--si-body-color, #334155);
+    font-weight: 600;
+  }
+  .rt-diff-toggle {
+    font-size: 0.75rem;
+    color: var(--si-secondary-color, #64748b);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+  }
+  .rt-diff-toggle:hover {
+    color: var(--si-primary, #2563eb);
+  }
+  .rt-item-drawer {
+    padding: 0 0.9rem 0.6rem 3.2rem;
+  }
+  .rt-diff-box {
+    border-left: 2px solid rgba(217, 119, 6, 0.55);
+    background-color: var(--si-tertiary-bg, #f8fafc);
+    padding: 0.4rem 0.65rem;
+    border-radius: 0 0.25rem 0.25rem 0;
+  }
+  [data-bs-theme="dark"] .rt-diff-box {
+    background-color: rgba(255, 255, 255, 0.03);
+  }
+  .rt-diff-table {
+    font-size: 0.76rem;
+  }
+  .rt-diff-table th {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--si-secondary-color, #64748b);
+    font-weight: 600;
+    padding-top: 0.1rem;
+    padding-bottom: 0.25rem;
+  }
+  .rt-diff-table td {
+    padding-top: 0.18rem;
+    padding-bottom: 0.18rem;
+    word-break: break-word;
+  }
+  .rt-children-drawer {
+    background-color: var(--si-tertiary-bg, #f8fafc);
+    border-top: 1px dashed var(--si-border-color, #e2e8f0);
+    padding: 0.25rem 0.9rem 0.45rem 2.75rem;
+  }
+  [data-bs-theme="dark"] .rt-children-drawer {
+    background-color: rgba(255, 255, 255, 0.02);
+  }
+  .rt-children-hint {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.74rem;
+    color: var(--si-secondary-color, #64748b);
+    padding: 0.3rem 0.25rem 0.45rem;
+  }
+  .rt-child-wrap {
+    border-top: 1px solid var(--si-border-color, rgba(148, 163, 184, 0.18));
+  }
+  .rt-child-wrap:first-of-type {
+    border-top: 0;
+  }
+  .rt-child-row {
+    min-height: 36px;
+    padding: 0.3rem 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .rt-child-row.is-muted {
+    opacity: 0.62;
+  }
+  .rt-child-main {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: 0.81rem;
+  }
+  .rt-notice-banner {
+    background-color: rgba(37, 99, 235, 0.06);
+    color: var(--si-body-color, #1e293b);
+  }
+  .rt-filter-seg .btn {
+    font-size: 0.76rem;
+    padding: 0.22rem 0.55rem;
+    white-space: nowrap;
+  }
+  .rt-filter-seg .rt-filter-count {
+    font-variant-numeric: tabular-nums;
+    opacity: 0.78;
+    margin-left: 0.25rem;
+  }
+  @media (max-width: 767.98px) {
+    .rt-workspace {
+      flex-direction: column;
+      max-height: 68vh;
+    }
+    .rt-sidebar {
+      width: 100%;
+      flex: 0 0 auto;
+      border-right: 0;
+      border-bottom: 1px solid var(--si-border-color, #e2e8f0);
+      flex-direction: row;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.4rem 0.5rem;
+      gap: 0.35rem;
+    }
+    .rt-section-row {
+      flex: 0 0 auto;
+    }
+    .rt-item-row {
+      flex-wrap: wrap;
+    }
+    .rt-item-controls {
+      width: 100%;
+      padding-left: 2.3rem;
+      justify-content: flex-start;
+    }
+    .rt-children-drawer {
+      padding-left: 1.2rem;
+    }
+  }
   </style>
 </head>
 <body>
@@ -187,17 +552,30 @@
               <button type="button" class="btn btn-outline-secondary dropdown-toggle dropdown-toggle-split px-1" id="rulesActionsDropdownBtn" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false" style="flex: 0 0 28px; width: 28px;" title="Дополнительные действия (импорт, экспорт, сброс)">
                 <span class="visually-hidden">Меню действий</span>
               </button>
-              <ul class="dropdown-menu dropdown-menu-end shadow-sm my-1" id="rulesActionsDropdownMenu" style="min-width: 210px;" aria-labelledby="rulesActionsDropdownBtn">
+              <ul class="dropdown-menu dropdown-menu-end shadow-sm my-1" id="rulesActionsDropdownMenu" style="min-width: 245px;" aria-labelledby="rulesActionsDropdownBtn">
                 <li>
-                  <button type="button" class="dropdown-item d-flex align-items-center gap-2 py-1_5" id="btnImportRulesDropdown">
-                    <i class='bx bx-upload text-primary fs-5'></i>
-                    <span>Импорт правил (.json)</span>
+                  <button type="button" class="dropdown-item d-flex align-items-center gap-2 py-1_5" id="btnImportFullRulesDropdown" title="Загрузить JSON-файл целиком с полной заменой текущего сборника правил">
+                    <i class='bx bx-upload text-warning fs-5'></i>
+                    <span>Импорт JSON</span>
                   </button>
                 </li>
                 <li>
-                  <button type="button" id="downloadRulesBtn" class="dropdown-item d-flex align-items-center gap-2 py-1_5" title="Скачать активные правила в файл works_rules.json">
+                  <button type="button" class="dropdown-item d-flex align-items-center gap-2 py-1_5" id="btnImportRulesDropdown" title="Загрузить JSON-файл и выбрать разделы или позиции для импорта">
+                    <i class='bx bx-list-check text-primary fs-5'></i>
+                    <span>Выборочный импорт…</span>
+                  </button>
+                </li>
+                <li><hr class="dropdown-divider my-1"></li>
+                <li>
+                  <button type="button" id="btnSelectiveExportRules" class="dropdown-item d-flex align-items-center gap-2 py-1_5" title="Выбрать отдельные разделы и позиции для выгрузки в частичный JSON">
+                    <i class='bx bx-export text-info fs-5'></i>
+                    <span>Выборочный экспорт…</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" id="downloadRulesBtn" class="dropdown-item d-flex align-items-center gap-2 py-1_5" title="Скачать весь активный сборник правил в файл works_rules.json">
                     <i class='bx bx-download text-success fs-5'></i>
-                    <span>Экспорт правил (.json)</span>
+                    <span>Скачать все правила (.json)</span>
                   </button>
                 </li>
                 <li><hr class="dropdown-divider my-1"></li>
@@ -968,6 +1346,103 @@
     </div>
   </div>
 
+  <!-- Modal 8: Selective Rules Import & Export -->
+  <div class="modal fade" id="selectiveRulesTransferModal" tabindex="-1" aria-labelledby="selectiveTransferModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+      <div class="modal-content border shadow">
+        <div class="modal-header py-2 px-3 bg-body-tertiary border-bottom d-flex align-items-center justify-content-between">
+          <div class="min-w-0">
+            <h5 class="modal-title fw-bold fs-6 mb-0" id="selectiveTransferModalTitle">Выборочный импорт правил</h5>
+            <div class="text-body-secondary text-truncate" style="font-size: 0.76rem;" id="selectiveTransferModalSubtitle">Выберите разделы и позиции</div>
+          </div>
+          <button type="button" class="btn-close ms-2" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+        </div>
+
+        <!-- Top Toolbar: Search, Status Filter, Bulk Helpers -->
+        <div class="rt-toolbar px-3 py-2 border-bottom d-flex flex-wrap align-items-center gap-2">
+          <div class="input-group input-group-sm" style="max-width: 280px;">
+            <span class="input-group-text bg-body border-end-0"><i class='bx bx-search'></i></span>
+            <input type="text" class="form-control border-start-0" id="transferSearchInput" placeholder="Поиск по названию, марке, сечению...">
+            <button class="btn btn-outline-secondary d-none" type="button" id="transferClearSearchBtn" title="Очистить поиск"><i class='bx bx-x'></i></button>
+          </div>
+
+          <!-- Import Status Filter -->
+          <div class="btn-group btn-group-sm rt-filter-seg" id="transferImportFilters" role="group" aria-label="Фильтр по статусу">
+            <button type="button" class="btn btn-outline-secondary active" data-transfer-filter="all">Все<span class="rt-filter-count">0</span></button>
+            <button type="button" class="btn btn-outline-secondary" data-transfer-filter="new">Новые<span class="rt-filter-count">0</span></button>
+            <button type="button" class="btn btn-outline-secondary" data-transfer-filter="conflict">Совпадения<span class="rt-filter-count">0</span></button>
+            <button type="button" class="btn btn-outline-secondary" data-transfer-filter="unchanged">Без изм.<span class="rt-filter-count">0</span></button>
+          </div>
+
+          <!-- Export Filter -->
+          <div class="btn-group btn-group-sm rt-filter-seg d-none" id="transferExportFilters" role="group" aria-label="Фильтр экспорта">
+            <button type="button" class="btn btn-outline-secondary active" data-transfer-filter="all">Все<span class="rt-filter-count">0</span></button>
+            <button type="button" class="btn btn-outline-secondary" data-transfer-filter="selected">Выбранные<span class="rt-filter-count">0</span></button>
+          </div>
+
+          <!-- Bulk Conflict Actions (Import Mode) -->
+          <div class="rt-flex-wrap gap-1 ms-auto" id="transferImportBulkActions">
+            <span class="small text-body-secondary d-none d-xl-inline me-1">Совпадения:</span>
+            <button type="button" class="btn btn-xs btn-outline-secondary py-1 px-2" id="btnTransferBulkReplace" title="Установить «Заменить» для всех совпадений в файле">Заменить все</button>
+            <button type="button" class="btn btn-xs btn-outline-secondary py-1 px-2" id="btnTransferBulkMerge" title="Установить «Объединить» для всех совпадающих групп кабелей и оборудования">Объединить составные</button>
+            <button type="button" class="btn btn-xs btn-outline-secondary py-1 px-2" id="btnTransferBulkSkip" title="Установить «Пропустить» для всех совпадений в файле">Пропустить совпадения</button>
+          </div>
+
+          <!-- Bulk Selection Actions (Export Mode) -->
+          <div class="rt-flex-wrap gap-1 ms-auto d-none" id="transferExportBulkActions">
+            <button type="button" class="btn btn-xs btn-outline-secondary py-1 px-2" id="btnTransferExportSelectAll">Выбрать всё</button>
+            <button type="button" class="btn btn-xs btn-outline-secondary py-1 px-2" id="btnTransferExportClearAll">Снять всё</button>
+          </div>
+        </div>
+
+        <!-- Optional Notice Banner -->
+        <div id="transferNoticeBanner" class="d-none"></div>
+
+        <!-- Main Two-Column Workspace -->
+        <div class="modal-body p-0">
+          <div class="rt-workspace">
+            <aside class="rt-sidebar" id="transferSectionsList" aria-label="Разделы сборника"></aside>
+            <section class="rt-main-pane">
+              <div class="rt-pane-header">
+                <div class="d-flex align-items-center gap-2 min-w-0">
+                  <div class="fw-bold fs-6 d-flex align-items-center gap-2 mb-0" id="transferActiveSectionTitle"></div>
+                  <span class="small text-body-secondary rt-tabular" id="transferActiveSectionMeta"></span>
+                </div>
+                <div class="d-flex align-items-center gap-1 flex-shrink-0">
+                  <button type="button" class="btn btn-xs btn-outline-secondary py-0 px-2" style="font-size: 0.74rem;" id="btnTransferSelectVisible">Выбрать видимые</button>
+                  <button type="button" class="btn btn-xs btn-outline-secondary py-0 px-2" style="font-size: 0.74rem;" id="btnTransferDeselectVisible">Снять видимые</button>
+                </div>
+              </div>
+              <div class="rt-items-scroll" id="transferItemsContainer"></div>
+            </section>
+          </div>
+        </div>
+
+        <!-- Sticky Footer -->
+        <div class="modal-footer py-2 px-3 bg-body-tertiary border-top d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <!-- Import Summary -->
+          <div id="transferImportFooterSummary" class="small"></div>
+
+          <!-- Export Filename & Count -->
+          <div id="transferExportFooterControls" class="rt-flex-wrap gap-2 d-none">
+            <div class="input-group input-group-sm" style="width: 245px;">
+              <span class="input-group-text bg-body text-body-secondary"><i class='bx bx-file'></i></span>
+              <input type="text" class="form-control font-monospace" id="transferExportFilenameInput" value="works_rules_part.json" placeholder="works_rules_part.json" aria-label="Имя файла для экспорта">
+            </div>
+            <span class="small text-body-secondary rt-tabular" id="transferExportCountSummary">Ничего не выбрано</span>
+          </div>
+
+          <div class="d-flex align-items-center gap-2 ms-auto">
+            <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Отмена</button>
+            <button type="button" class="btn btn-primary btn-sm d-inline-flex align-items-center gap-1 fw-semibold" id="btnTransferPrimaryAction" disabled>
+              <i class='bx bx-check'></i><span>Применить импорт</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <datalist id="datalistCableGroups"></datalist>
   <datalist id="datalistCouplingsList"></datalist>
   <datalist id="datalistEquipMethods"></datalist>
@@ -989,6 +1464,7 @@
   <script src="../assets/theme-switcher.js"></script>
 
   <script src="./rules_store.js"></script>
+  <script src="./rules_transfer.js"></script>
   <script src="./rules_modal.js"></script>
   <script src="./rules_page.js"></script>
 </body>
