@@ -1,202 +1,158 @@
-<!DOCTYPE html>
-<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#14191e">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="keywords" content="переезд, рассчет переезда, временные параметры переезда">
-<meta name="description" content="Данный редактор позволяет производить рассчет параметров переездной сигнализации.">
-<meta name="author" content="dismiro">
-<title>Онлайн калькулятор параметров переезда</title>
-<!-- <link rel="shortcut icon" href="https://programforyou.ru/favicon.ico?v=2" type="image/x-icon"> -->
-
-<link rel="stylesheet" href ="./style/style.css"> 
-<link rel="stylesheet" href ="./style/style2.css"> 
-
-<script src="../assets/theme-switcher.js"></script>
-<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-<link rel="stylesheet" media="screen" href="../assets/theme.min.css">
-<style>
-    .container { 
-        max-width: 100vw;
-    }
-</style>
-
-</head>
-<body oncontextmenu="return false;">
-<!-- <header>
-<div class="menu">
-<div class="menu-logo"><a href=""><img src="./images/logo.gif" alt="logo of Programforyou"></a></div>
-<div class="menu-items">
-<ul>
-<li><a href="">О нас</a></li>
-<li id="sub-menu-li"><a><span class="fa fa-caret-right"></span> Сервисы</a>
-<ul class="sub-menu">
-<li><a title="Вы сейчас на этой странице">Калькулятор параметров переезда</a></li>
-<li><a href="https://programforyou.ru/graph-redactor" target="_blank">Редактор графов</a></li>
-<li><a href="../MU_ui/new_design/pricing/index.html" target="_blank">МУ новый дизайн</a></li>
-</ul>
-</li>
-<li><a href="">Контакты</a></li>
-</ul>
-</div>
-</div>
-</header> -->
-<header class="header navbar navbar-expand-lg bg-light shadow-sm fixed-top py-1">
-    <div class="container px-3 ms-0">
-      <a href="https://dismiro.github.io" class="navbar-brand pe-3">
-        <img src="../assets/logo.svg" width="47" alt="S & I    ">
-        Signaling & Interlocking
-      </a>
-      <div id="navbarNav" class="offcanvas offcanvas-end">
-        <div class="offcanvas-header border-bottom">
-          <h5 class="offcanvas-title">Меню</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+<!doctype html>
+<html lang="ru" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Редактор путевых схем — И-330-23</title>
+    <meta name="description" content="Редактор схематических планов станций и перегонов для расчёта параметров автоматической переездной сигнализации по методике И-330-23." />
+    <meta property="og:title" content="Редактор путевых схем — И-330-23" />
+    <meta property="og:description" content="Редактор схематических планов станций и перегонов для расчёта параметров АПС по И-330-23." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="/assets/index-waRFrT06.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Dc0sm6Aa.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="topbar-brand">
+          <span class="brand-title">Схематический план СЦБ</span>
+          <span class="project-name-sep" aria-hidden="true">/</span>
+          <span id="project-title-display" class="project-name-text">Переезд 142 км</span>
         </div>
-        <div class="offcanvas-body">
-          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-            <li class="nav-item dropdown">
-              <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-current="page">Сервисы</a>
-              <div class="dropdown-menu p-0">
-                <div class="d-lg-flex">
-                  <div class="mega-dropdown-column d-flex justify-content-center align-items-center rounded-3 rounded-end-0 px-0" style="margin: -1px; background-color: #f3f6ff;">
-                    <img src="../assets/images/landings.jpg" alt="Landings">
-                  </div>
-                  <div class="mega-dropdown-column pt-lg-3 pb-lg-4" style="--si-mega-dropdown-column-width: 25rem;">
-                    <ul class="list-unstyled mb-0">
-                      <li><a href="../index.html" class="dropdown-item">Главная страница</a></li>
-                      <li><a href="../indicator/index.html" class="dropdown-item">Жильность кабеля к МУ <span class="badge bg-success ms-2">Готово</span></a></li>
-                      <li><a href="../crossroad/index.html" class="dropdown-item">Параметры извещения переезд <span class="badge bg-warning ms-2">В разработке</span></a></li>
-                      <li><a href="../battery_parameters/index.html" class="dropdown-item">Расчет емкости аккумуляторов<span class="badge bg-warning ms-2">В разработке</span></a></li>
 
-                    </ul>
-                  </div>
-                </div>
+        <div class="topbar-actions">
+          <button id="btn-undo" type="button" class="btn" title="Отменить (Ctrl+Z)">Отменить</button>
+          <button id="btn-redo" type="button" class="btn" title="Повторить (Ctrl+Y)">Повторить</button>
+          <span class="topbar-divider" aria-hidden="true"></span>
+          <button id="btn-new-project" type="button" class="btn">Новая схема</button>
+          <button id="btn-load-sample" type="button" class="btn" title="Загрузить эталонную схему «Пример станции»">Пример станции</button>
+          <button id="btn-open-json" type="button" class="btn">Открыть JSON</button>
+          <button id="btn-save-json" type="button" class="btn">Сохранить JSON</button>
+          <input id="json-file-input" type="file" accept="application/json,.json" hidden />
+          <span class="topbar-divider" aria-hidden="true"></span>
+          <button id="btn-export-svg" type="button" class="btn">SVG</button>
+          <button id="btn-export-png" type="button" class="btn">PNG</button>
+          <button id="btn-theme" type="button" class="btn">Тёмная тема</button>
+          <button id="btn-validate" type="button" class="btn btn-primary">Проверить топологию</button>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <aside class="tool-rail" aria-label="Панель инструментов">
+          <div class="tool-group">
+            <div class="tool-group-title">Навигация и выбор</div>
+            <button type="button" class="tool-btn is-active" data-tool="select">
+              <span class="tool-btn-main">Выбор / сдвиг</span>
+              <span class="tool-kbd">V</span>
+            </button>
+            <button type="button" class="tool-btn" data-tool="pan">
+              <span class="tool-btn-main">Панорама</span>
+              <span class="tool-kbd">H</span>
+            </button>
+          </div>
+
+          <div class="tool-group">
+            <div class="tool-group-title">Элементы пути</div>
+            <button type="button" class="tool-btn" data-tool="edge">
+              <span class="tool-btn-main">Участок пути</span>
+              <span class="tool-kbd">E</span>
+            </button>
+            <button type="button" class="tool-btn" data-tool="switch">
+              <span class="tool-btn-main">Стрелка</span>
+              <span class="tool-kbd">S</span>
+            </button>
+            <button type="button" class="tool-btn" data-tool="derailing_switch">
+              <span class="tool-btn-main">Сбр. стрелка</span>
+              <span class="tool-kbd">D</span>
+            </button>
+            <button id="btn-switch-orientation" type="button" class="btn btn-secondary btn-sm tool-subaction" title="Повернуть стрелку (R)">
+              Ориентация (R): ПВ ↗
+            </button>
+            <button type="button" class="tool-btn" data-tool="track_point">
+              <span class="tool-btn-main">Путевая точка</span>
+              <span class="tool-kbd">T</span>
+            </button>
+            <button type="button" class="tool-btn" data-tool="endpoint">
+              <span class="tool-btn-main">Граница / тупик</span>
+              <span class="tool-kbd">B</span>
+            </button>
+          </div>
+
+          <div class="tool-group">
+            <div class="tool-group-title">Объекты И-330-23</div>
+            <button type="button" class="tool-btn" data-tool="crossing">
+              <span class="tool-btn-main">Переезд</span>
+              <span class="tool-kbd">X</span>
+            </button>
+            <button type="button" class="tool-btn" data-tool="platform">
+              <span class="tool-btn-main">Платформа (о.п.)</span>
+              <span class="tool-kbd">P</span>
+            </button>
+          </div>
+
+          <div class="tool-group tool-hotkeys-help" aria-label="Справка по горячим клавишам">
+            <div class="tool-group-title">Горячие клавиши</div>
+            <ul class="hotkey-list">
+              <li><kbd>R</kbd><span>Ориентация стрелки / тупик 180°</span></li>
+              <li><kbd>Shift+R</kbd><span>Поворот узла на 15°</span></li>
+              <li><kbd>D</kbd><span>Сбрасывающая стрелка (СБС)</span></li>
+              <li><kbd>Space</kbd><span>Панорама (удерживать)</span></li>
+              <li><kbd>Esc</kbd><span>Сброс маршрута / отмена</span></li>
+              <li><kbd>Del</kbd><span>Удалить выбранное</span></li>
+            </ul>
+          </div>
+        </aside>
+
+        <main class="canvas-stage">
+          <div class="canvas-toolbar">
+            <div class="segmented-control" role="group" aria-label="Визуальные линзы">
+              <button type="button" class="seg-btn is-active" data-lens="scheme">Схема</button>
+              <button type="button" class="seg-btn" data-lens="rc">Рельсовые цепи</button>
+              <button type="button" class="seg-btn" data-lens="speed">Скорости</button>
+              <button type="button" class="seg-btn" data-lens="routes">Маршруты и РУ-56</button>
+            </div>
+            <div id="validation-summary" class="validation-summary-text mono-num" data-status="ok">
+              Топология корректна · 0 ошибок
+            </div>
+          </div>
+
+          <div class="svg-viewport-wrap">
+            <div id="canvas-status" class="canvas-status-toast" hidden></div>
+            <svg id="schematic-svg" data-testid="schematic-svg" aria-label="Холст схематического плана"></svg>
+
+            <div id="signaling-cascade-bar" class="signaling-cascade-bar" hidden></div>
+            <div class="canvas-hud-bottom">
+              <div class="hud-readout">
+                <span id="cursor-coords" class="mono-num">X: 0 · Y: 0</span>
+                <span aria-hidden="true">·</span>
+                <span id="lens-legend">Режим: Классический схематический план СЦБ</span>
               </div>
-            </li>
-            <li class="nav-item dropdown">
-              <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Справка</a>
-              <ul class="dropdown-menu">
-                <li><a href="../help.html" class="dropdown-item">Вся платформа</a></li>
-                <li><a href="./help.html" class="dropdown-item">Этот модуль</a></li>
-              </ul>
-            </li>
-            <li class="nav-item">
-              <a href="../about.html" class="nav-link">О нас</a>
-            </li>
-          </ul>
-        </div>
+              <div class="hud-zoom-group" role="group" aria-label="Масштаб схемы">
+                <button id="btn-zoom-out" type="button" class="btn btn-ghost btn-icon" title="Отдалить">−</button>
+                <button id="btn-zoom-fit" type="button" class="btn btn-ghost btn-sm">Вместить</button>
+                <button id="btn-zoom-in" type="button" class="btn btn-ghost btn-icon" title="Приблизить">+</button>
+              </div>
+            </div>
+          </div>
+
+          <section id="validation-panel" class="validation-drawer" aria-label="Диагностика топологии" hidden>
+            <div class="validation-drawer-head">
+              <span>Результаты проверки топологии (validator.ts)</span>
+              <button id="btn-close-validation" type="button" class="btn btn-ghost btn-sm">Скрыть</button>
+            </div>
+            <div id="validation-list" class="validation-list"></div>
+          </section>
+        </main>
+
+        <aside class="inspector-pane" aria-label="Инспектор свойств">
+          <div id="inspector-content"></div>
+        </aside>
       </div>
-      <div class="form-check form-switch mode-switch pe-lg-1 ms-auto me-4" data-bs-toggle="mode">
-        <input type="checkbox" class="form-check-input" id="theme-mode">
-        <label class="form-check-label d-none d-sm-block" for="theme-mode">Светлая</label>
-        <label class="form-check-label d-none d-sm-block" for="theme-mode">Темная</label>
-      </div>
-      <button type="button" class="navbar-toggler" data-bs-toggle="offcanvas" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
     </div>
-  </header>
-<canvas id="canvas" class="pt-2" width="1370" height="854" style="width: 1370px; height: 854px; cursor: default;" title=""></canvas>
-<input id="input" type="file" accept=".json">
-<input id="source-input" type="file" accept=".cpp, .hpp, .c, .h, .pas">
-<input id="text-input" type="text">
-<img src="./images/keyboard.svg" class="icon" id="keyboard">
-<img src="./images/keyboard_dark.svg" class="icon" id="keyboard-dark">
-<img src="./images/keyboard_active.svg" class="icon" id="keyboard-active">
-<img src="./images/keyboard_active_dark.svg" class="icon" id="keyboard-active-dark">
-<img src="./images/trash.svg" class="icon" id="minus">
-<img src="./images/trash_dark.svg" class="icon" id="minus-dark">
-<img src="./images/trash_active.svg" class="icon" id="minus-active">
-<img src="./images/trash_active_dark.svg" class="icon" id="minus-active-dark">
-<img src="./images/undo.svg" class="icon" id="undo">
-<img src="./images/undo_dark.svg" class="icon" id="undo-dark">
-<img src="./images/undo_active.svg" class="icon" id="undo-active">
-<img src="./images/undo_active_dark.svg" class="icon" id="undo-active-dark">
-<img src="./images/redo.svg" class="icon" id="repeat">
-<img src="./images/redo_dark.svg" class="icon" id="repeat-dark">
-<img src="./images/redo_active.svg" class="icon" id="repeat-active">
-<img src="./images/redo_active_dark.svg" class="icon" id="repeat-active-dark">
-<img src="./images/zoom_out.svg" class="icon" id="zoom-out">
-<img src="./images/zoom_out_dark.svg" class="icon" id="zoom-out-dark">
-<img src="./images/zoom_out_active.svg" class="icon" id="zoom-out-active">
-<img src="./images/zoom_out_active_dark.svg" class="icon" id="zoom-out-active-dark">
-<img src="./images/zoom_in.svg" class="icon" id="zoom-in">
-<img src="./images/zoom_in_dark.svg" class="icon" id="zoom-in-dark">
-<img src="./images/zoom_in_active.svg" class="icon" id="zoom-in-active">
-<img src="./images/zoom_in_active_dark.svg" class="icon" id="zoom-in-active-dark">
-<img src="./images/grid.svg" class="icon" id="grid">
-<img src="./images/grid_dark.svg" class="icon" id="grid-dark">
-<img src="./images/grid_active.svg" class="icon" id="grid-active">
-<img src="./images/grid_active_dark.svg" class="icon" id="grid-active-dark">
-<img src="./images/hide_grid.svg" class="icon" id="hide-grid">
-<img src="./images/hide_grid_dark.svg" class="icon" id="hide-grid-dark">
-<img src="./images/hide_grid_active.svg" class="icon" id="hide-grid-active">
-<img src="./images/hide_grid_active_dark.svg" class="icon" id="hide-grid-active-dark">
-<img src="./images/download.svg" class="icon" id="download">
-<img src="./images/download_dark.svg" class="icon" id="download-dark">
-<img src="./images/download_active_dark.svg" class="icon" id="download-active-dark">
-<img src="./images/image.svg" class="icon" id="image">
-<img src="./images/image_dark.svg" class="icon" id="image-dark">
-<img src="./images/image_active_dark.svg" class="icon" id="image-active-dark">
-<img src="./images/areas.svg" class="icon" id="areas">
-<img src="./images/areas_dark.svg" class="icon" id="areas-dark">
-<img src="./images/areas_active_dark.svg" class="icon" id="areas-active-dark">
-<img src="./images/upload.svg" class="icon" id="upload">
-<img src="./images/upload_dark.svg" class="icon" id="upload-dark">
-<img src="./images/upload_active_dark.svg" class="icon" id="upload-active-dark">
-<img src="./images/theme.svg" class="icon" id="theme">
-<img src="./images/theme_dark.svg" class="icon" id="theme-dark">
-<img src="./images/theme_active_dark.svg" class="icon" id="theme-active-dark">
-<img src="./images/instruction.svg" class="icon" id="instruction">
-<img src="./images/instruction_dark.svg" class="icon" id="instruction-dark">
-<img src="./images/instruction_active_dark.svg" class="icon" id="instruction-active-dark">
-<img src="./images/block.svg" class="icon" id="block">
-<img src="./images/block_dark.svg" class="icon" id="block-dark">
-<img src="./images/arrow.svg" class="icon" id="arrow">
-<img src="./images/arrow_dark.svg" class="icon" id="arrow-dark">
-<img src="./images/edit.svg" class="icon" id="edit">
-<img src="./images/edit_dark.svg" class="icon" id="edit-dark">
-<img src="./images/edit_active_dark.svg" class="icon" id="edit-active-dark">
-<img src="./images/edit_active.svg" class="icon" id="edit-active">
-<img src="./images/bold.svg" class="icon" id="bold">
-<img src="./images/bold_dark.svg" class="icon" id="bold-dark">
-<img src="./images/bold_active_dark.svg" class="icon" id="bold-active-dark">
-<img src="./images/bold_active.svg" class="icon" id="bold-active">
-<img src="./images/italic.svg" class="icon" id="italic">
-<img src="./images/italic_dark.svg" class="icon" id="italic-dark">
-<img src="./images/italic_active_dark.svg" class="icon" id="italic-active-dark">
-<img src="./images/italic_active.svg" class="icon" id="italic-active">
-<img src="./images/increase_font.svg" class="icon" id="increase-font">
-<img src="./images/increase_font_dark.svg" class="icon" id="increase-font-dark">
-<img src="./images/increase_font_active_dark.svg" class="icon" id="increase-font-active-dark">
-<img src="./images/increase_font_active.svg" class="icon" id="increase-font-active">
-<img src="./images/decrease_font.svg" class="icon" id="decrease-font">
-<img src="./images/decrease_font_dark.svg" class="icon" id="decrease-font-dark">
-<img src="./images/decrease_font_active_dark.svg" class="icon" id="decrease-font-active-dark">
-<img src="./images/decrease_font_active.svg" class="icon" id="decrease-font-active">
-<img src="./images/left_align.svg" class="icon" id="left-align">
-<img src="./images/left_align_dark.svg" class="icon" id="left-align-dark">
-<img src="./images/left_align_active_dark.svg" class="icon" id="left-align-active-dark">
-<img src="./images/left_align_active.svg" class="icon" id="left-align-active">
-<img src="./images/center_align.svg" class="icon" id="center-align">
-<img src="./images/center_align_dark.svg" class="icon" id="center-align-dark">
-<img src="./images/center_align_active_dark.svg" class="icon" id="center-align-active-dark">
-<img src="./images/center_align_active.svg" class="icon" id="center-align-active">
-<img src="./images/change.svg" class="icon" id="change">
-<img src="./images/change_dark.svg" class="icon" id="change-dark">
-<img src="./images/change_active.svg" class="icon" id="change-active">
-<img src="./images/change_active_dark.svg" class="icon" id="change-active-dark">
 
-<img src="./images/left_rotate.svg" class="icon" id="left-rotate">
-<img src="./images/left_rotate_dark.svg" class="icon" id="left-rotate-dark">
-<img src="./images/left_rotate_active.svg" class="icon" id="left-rotate-active">
-<img src="./images/left_rotate_active_dark.svg" class="icon" id="left-rotate-active-dark">
-
-<img src="./images/right_rotate.svg" class="icon" id="right-rotate">
-<img src="./images/right_rotate_dark.svg" class="icon" id="right-rotate-dark">
-<img src="./images/right_rotate_active.svg" class="icon" id="right-rotate-active">
-<img src="./images/right_rotate_active_dark.svg" class="icon" id="right-rotate-active-dark">
-
-<script src = "src/code.js"></script>
-</body>
+  </body>
 </html>
