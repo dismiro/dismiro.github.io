@@ -12,9 +12,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <style>#btn-label-drag-mode{justify-content:center;align-items:center;transition:background-color .15s,color .15s,border-color .15s,box-shadow .15s;display:inline-flex}#btn-label-drag-mode.is-active,#btn-label-drag-mode.is-active:hover{color:#2563eb;background:#2563eb26;border-color:#2563eb8c;box-shadow:inset 0 0 0 1px #2563eb59}[data-theme=dark] #btn-label-drag-mode.is-active,[data-theme=dark] #btn-label-drag-mode.is-active:hover{color:#60a5fa;background:#3b82f63d;border-color:#60a5fa8c;box-shadow:inset 0 0 0 1px #60a5fa59}#btn-display-options.is-active,#btn-display-options.is-active:hover{color:#2563eb;background:#2563eb1f}[data-theme=dark] #btn-display-options.is-active,[data-theme=dark] #btn-display-options.is-active:hover{color:#60a5fa;background:#3b82f633}</style>
-    <script type="module" crossorigin src="./assets/index-DLl15eiu.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-5vJCfkhs.css">
+    <style>#btn-label-drag-mode{justify-content:center;align-items:center;transition:background-color .15s,color .15s,border-color .15s,box-shadow .15s;display:inline-flex}#btn-label-drag-mode.is-active,#btn-label-drag-mode.is-active:hover{color:#2563eb;background:#2563eb26;border-color:#2563eb8c;box-shadow:inset 0 0 0 1px #2563eb59}[data-theme=dark] #btn-label-drag-mode.is-active,[data-theme=dark] #btn-label-drag-mode.is-active:hover{color:#60a5fa;background:#3b82f63d;border-color:#60a5fa8c;box-shadow:inset 0 0 0 1px #60a5fa59}#btn-display-options.is-active,#btn-display-options.is-active:hover{color:#2563eb;background:#2563eb1f}[data-theme=dark] #btn-display-options.is-active,[data-theme=dark] #btn-display-options.is-active:hover{color:#60a5fa;background:#3b82f633}.rc-inline-rename-input{z-index:200;color:#0f172a;text-align:center;background:#fff;border:1.5px solid #2563eb;border-radius:5px;outline:none;width:112px;min-width:84px;padding:3px 7px;font-family:IBM Plex Sans,system-ui,sans-serif;font-size:12px;font-weight:600;position:fixed;transform:translate(-50%,-50%);box-shadow:0 6px 18px #0f172a33,0 0 0 3px #2563eb29}[data-theme=dark] .rc-inline-rename-input{color:#f8fafc;background:#1e293b;border-color:#60a5fa;box-shadow:0 6px 18px #00000080,0 0 0 3px #60a5fa38}</style>
+    <script type="module" crossorigin src="./assets/index-a548Wgs5.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DyU77GZa.css">
   </head>
   <body>
     <div class="app-shell">
@@ -26,20 +26,52 @@
         </div>
 
         <div class="topbar-actions">
-          <button id="btn-undo" type="button" class="btn" title="Отменить (Ctrl+Z)">Отменить</button>
-          <button id="btn-redo" type="button" class="btn" title="Повторить (Ctrl+Y)">Повторить</button>
+          <button id="btn-undo" type="button" class="btn btn-topbar-icon" title="Отменить (Ctrl+Z)" aria-label="Отменить (Ctrl+Z)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 7v6h6" />
+              <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13" />
+            </svg>
+          </button>
+          <button id="btn-redo" type="button" class="btn btn-topbar-icon" title="Повторить (Ctrl+Y)" aria-label="Повторить (Ctrl+Y)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 7v6h-6" />
+              <path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13" />
+            </svg>
+          </button>
           <span class="topbar-divider" aria-hidden="true"></span>
-          <button id="btn-new-project" type="button" class="btn">Новая схема</button>
-          <button id="btn-load-sample" type="button" class="btn" title="Загрузить эталонную схему «Пример станции»">Пример станции</button>
-          <button id="btn-open-json" type="button" class="btn">Открыть JSON</button>
-          <button id="btn-save-json" type="button" class="btn">Сохранить JSON</button>
+
+          <div class="topbar-menu-wrap">
+            <button id="btn-menu-file" type="button" class="btn" aria-haspopup="true" aria-expanded="false">Файл ▾</button>
+            <div id="menu-file-popover" class="topbar-menu-popover" role="menu" aria-label="Операции с файлом" hidden>
+              <button id="btn-new-project" type="button" class="topbar-menu-item" role="menuitem">Новая схема</button>
+              <button id="btn-load-sample" type="button" class="topbar-menu-item" role="menuitem" title="Загрузить эталонную схему «Пример станции»">Пример станции</button>
+              <div class="topbar-menu-sep" role="separator"></div>
+              <button id="btn-open-json" type="button" class="topbar-menu-item" role="menuitem">Открыть JSON…</button>
+              <button id="btn-save-json" type="button" class="topbar-menu-item" role="menuitem">Сохранить JSON</button>
+            </div>
+          </div>
           <input id="json-file-input" type="file" accept="application/json,.json" hidden />
+
+          <div class="topbar-menu-wrap">
+            <button id="btn-menu-export" type="button" class="btn" aria-haspopup="true" aria-expanded="false">Экспорт ▾</button>
+            <div id="menu-export-popover" class="topbar-menu-popover" role="menu" aria-label="Экспорт схемы" hidden>
+              <button id="btn-export-svg" type="button" class="topbar-menu-item" role="menuitem">Экспорт в SVG</button>
+              <button id="btn-export-png" type="button" class="topbar-menu-item" role="menuitem">Экспорт в PNG</button>
+              <div class="topbar-menu-sep" role="separator"></div>
+              <a id="btn-download-autocad-tools" class="topbar-menu-item" role="menuitem" href="./autocadImportTools.zip" download="autocadImportTools.zip" title="Скачать архив с инструментами импорта таблиц в AutoCAD (ImportRouteTables.lsp и инструкция)">AutoCAD (.zip)</a>
+            </div>
+          </div>
+
           <span class="topbar-divider" aria-hidden="true"></span>
-          <button id="btn-export-svg" type="button" class="btn">SVG</button>
-          <button id="btn-export-png" type="button" class="btn">PNG</button>
-          <a id="btn-download-autocad-tools" class="btn" href="./autocadImportTools.zip" download="autocadImportTools.zip" title="Скачать архив с инструментами импорта таблиц в AutoCAD (ImportRouteTables.lsp и инструкция)" style="text-decoration: none; display: inline-flex; align-items: center;">AutoCAD (.zip)</a>
-          <button id="btn-theme" type="button" class="btn">Тёмная тема</button>
-          <button id="btn-validate" type="button" class="btn btn-primary">Проверить топологию</button>
+          <button id="btn-theme" type="button" class="btn btn-topbar-icon" title="Тёмная тема" aria-label="Тёмная тема">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+          <button id="btn-validate" type="button" class="btn validation-status-badge mono-num" data-status="ok" title="Проверить топологию и открыть панель диагностики">
+            <span class="val-status-dot" aria-hidden="true"></span>
+            <span id="validation-summary">Топология ОК</span>
+          </button>
         </div>
       </header>
 
@@ -71,7 +103,7 @@
               <span class="tool-btn-main">Сбр. стрелка</span>
               <span class="tool-kbd">D</span>
             </button>
-            <button id="btn-switch-orientation" type="button" class="btn btn-secondary btn-sm tool-subaction" title="Повернуть стрелку (R)">
+            <button id="btn-switch-orientation" type="button" class="btn btn-secondary btn-sm tool-subaction" title="Повернуть стрелку (R)" hidden>
               Ориентация (R): ПВ ↗
             </button>
             <button type="button" class="tool-btn" data-tool="track_point">
@@ -96,18 +128,6 @@
             </button>
           </div>
 
-          <div class="tool-group tool-hotkeys-help" aria-label="Справка по горячим клавишам">
-            <div class="tool-group-title">Горячие клавиши</div>
-            <ul class="hotkey-list">
-              <li><kbd>R</kbd><span>Ориентация стрелки / тупик 180°</span></li>
-              <li><kbd>Shift+R</kbd><span>Поворот узла на 15°</span></li>
-              <li><kbd>D</kbd><span>Сбрасывающая стрелка (СБС)</span></li>
-              <li><kbd>Alt</kbd><span>Подпись: сдвиг и поворот</span></li>
-              <li><kbd>Space</kbd><span>Панорама (удерживать)</span></li>
-              <li><kbd>Esc</kbd><span>Сброс маршрута / отмена</span></li>
-              <li><kbd>Del</kbd><span>Удалить выбранное</span></li>
-            </ul>
-          </div>
         </aside>
 
         <main class="canvas-stage">
@@ -117,9 +137,6 @@
               <button type="button" class="seg-btn" data-lens="rc">Рельсовые цепи</button>
               <button type="button" class="seg-btn" data-lens="speed">Скорости</button>
               <button type="button" class="seg-btn" data-lens="routes">Маршруты</button>
-            </div>
-            <div id="validation-summary" class="validation-summary-text mono-num" data-status="ok">
-              Топология корректна · 0 ошибок
             </div>
           </div>
 
@@ -135,6 +152,22 @@
                 <span id="lens-legend">Режим: Классический схематический план СЦБ</span>
               </div>
               <div class="hud-zoom-group" role="group" aria-label="Масштаб и отображение слоёв" style="gap: 6px; pointer-events: auto;">
+                <div class="hotkeys-popover-wrap">
+                  <button id="btn-hotkeys-help" type="button" class="btn btn-ghost btn-icon" aria-label="Горячие клавиши" aria-haspopup="true" aria-expanded="false" title="Справка по горячим клавишам">?</button>
+                  <div id="hotkeys-popover" class="hotkeys-popover" role="dialog" aria-label="Горячие клавиши" hidden>
+                    <div class="hotkeys-popover-title">Горячие клавиши</div>
+                    <div class="hotkey-grid">
+                      <kbd>R</kbd><span>Ориентация стрелки / тупик 180°</span>
+                      <kbd>Shift+R</kbd><span>Поворот узла на 15°</span>
+                      <kbd>F2</kbd><span>Переименовать РЦ / стрелку / светофор</span>
+                      <kbd>Alt</kbd><span>Режим подписей (сдвиг и поворот)</span>
+                      <kbd>Ctrl / Shift</kbd><span>Добавить / убрать из выделения</span>
+                      <kbd>Space</kbd><span>Панорама (удерживать)</span>
+                      <kbd>Esc</kbd><span>Сброс маршрута / отмена</span>
+                      <kbd>Del</kbd><span>Удалить выбранное</span>
+                    </div>
+                  </div>
+                </div>
                 <button id="btn-label-drag-mode" type="button" class="btn btn-ghost btn-icon" aria-label="Режим редактирования подписей (Alt)" aria-pressed="false" title="Режим редактирования подписей (Alt): сдвиг и поворот текста выбранного элемента">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M12 20h9" />
