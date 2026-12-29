@@ -12,9 +12,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <style>#btn-label-drag-mode{justify-content:center;align-items:center;transition:background-color .15s,color .15s,border-color .15s,box-shadow .15s;display:inline-flex}#btn-label-drag-mode.is-active,#btn-label-drag-mode.is-active:hover{color:#2563eb;background:#2563eb26;border-color:#2563eb8c;box-shadow:inset 0 0 0 1px #2563eb59}[data-theme=dark] #btn-label-drag-mode.is-active,[data-theme=dark] #btn-label-drag-mode.is-active:hover{color:#60a5fa;background:#3b82f63d;border-color:#60a5fa8c;box-shadow:inset 0 0 0 1px #60a5fa59}#btn-display-options.is-active,#btn-display-options.is-active:hover{color:#2563eb;background:#2563eb1f}[data-theme=dark] #btn-display-options.is-active,[data-theme=dark] #btn-display-options.is-active:hover{color:#60a5fa;background:#3b82f633}.rc-inline-rename-input{z-index:200;color:#0f172a;text-align:center;background:#fff;border:1.5px solid #2563eb;border-radius:5px;outline:none;width:112px;min-width:84px;padding:3px 7px;font-family:IBM Plex Sans,system-ui,sans-serif;font-size:12px;font-weight:600;position:fixed;transform:translate(-50%,-50%);box-shadow:0 6px 18px #0f172a33,0 0 0 3px #2563eb29}[data-theme=dark] .rc-inline-rename-input{color:#f8fafc;background:#1e293b;border-color:#60a5fa;box-shadow:0 6px 18px #00000080,0 0 0 3px #60a5fa38}</style>
-    <script type="module" crossorigin src="./assets/index-a548Wgs5.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DyU77GZa.css">
+    <script type="module" crossorigin src="./assets/index-CF16GyIg.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BJtuPyTe.css">
   </head>
   <body>
     <div class="app-shell">
@@ -58,7 +57,8 @@
               <button id="btn-export-svg" type="button" class="topbar-menu-item" role="menuitem">Экспорт в SVG</button>
               <button id="btn-export-png" type="button" class="topbar-menu-item" role="menuitem">Экспорт в PNG</button>
               <div class="topbar-menu-sep" role="separator"></div>
-              <a id="btn-download-autocad-tools" class="topbar-menu-item" role="menuitem" href="./autocadImportTools.zip" download="autocadImportTools.zip" title="Скачать архив с инструментами импорта таблиц в AutoCAD (ImportRouteTables.lsp и инструкция)">AutoCAD (.zip)</a>
+              <button id="btn-export-acad-tables" type="button" class="topbar-menu-item" role="menuitem" title="Скачать таблицы 1 (Основные поездные) и 2 (Варианты) по И-336-26 в формате .dat (Windows-1251) для ImportRouteTables.lsp">Таблицы AutoCAD (.dat)</button>
+              <a id="btn-download-autocad-tools" class="topbar-menu-item" role="menuitem" href="./autocadImportTools.zip" download="autocadImportTools.zip" title="Скачать архив с инструментами импорта таблиц в AutoCAD (ImportRouteTables.lsp и инструкция)">Инструменты AutoCAD (.zip)</a>
             </div>
           </div>
 
@@ -114,10 +114,6 @@
               <span class="tool-btn-main">Граница / тупик</span>
               <span class="tool-kbd">B</span>
             </button>
-          </div>
-
-          <div class="tool-group">
-            <div class="tool-group-title">Объекты И-330-23</div>
             <button type="button" class="tool-btn" data-tool="crossing">
               <span class="tool-btn-main">Переезд</span>
               <span class="tool-kbd">X</span>
@@ -138,6 +134,16 @@
               <button type="button" class="seg-btn" data-lens="speed">Скорости</button>
               <button type="button" class="seg-btn" data-lens="routes">Маршруты</button>
             </div>
+
+            <div class="canvas-search-wrap" role="search">
+              <svg class="canvas-search-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input id="canvas-search-input" type="search" class="canvas-search-input" placeholder="Поиск: М4, 15СП, стрелка 17…" autocomplete="off" spellcheck="false" aria-label="Быстрый поиск элемента на схеме" />
+              <kbd class="canvas-search-kbd" aria-hidden="true">Ctrl+F</kbd>
+              <div id="canvas-search-results" class="canvas-search-popover" role="listbox" aria-label="Результаты поиска" hidden></div>
+            </div>
           </div>
 
           <div class="svg-viewport-wrap">
@@ -151,7 +157,7 @@
                 <span aria-hidden="true">·</span>
                 <span id="lens-legend">Режим: Классический схематический план СЦБ</span>
               </div>
-              <div class="hud-zoom-group" role="group" aria-label="Масштаб и отображение слоёв" style="gap: 6px; pointer-events: auto;">
+              <div class="hud-zoom-group" role="group" aria-label="Масштаб и отображение слоёв">
                 <div class="hotkeys-popover-wrap">
                   <button id="btn-hotkeys-help" type="button" class="btn btn-ghost btn-icon" aria-label="Горячие клавиши" aria-haspopup="true" aria-expanded="false" title="Справка по горячим клавишам">?</button>
                   <div id="hotkeys-popover" class="hotkeys-popover" role="dialog" aria-label="Горячие клавиши" hidden>
@@ -159,7 +165,10 @@
                     <div class="hotkey-grid">
                       <kbd>R</kbd><span>Ориентация стрелки / тупик 180°</span>
                       <kbd>Shift+R</kbd><span>Поворот узла на 15°</span>
-                      <kbd>F2</kbd><span>Переименовать РЦ / стрелку / светофор</span>
+                      <kbd>F2</kbd><span>Переименовать РЦ / стрелку / светофор / тупик / переезд</span>
+                      <kbd>Ctrl+D</kbd><span>Дублировать выделенный узел / группу</span>
+                      <kbd>Ctrl+C / V</kbd><span>Копировать и вставить фрагмент</span>
+                      <kbd>Ctrl+F</kbd><span>Быстрый поиск элемента на схеме</span>
                       <kbd>Alt</kbd><span>Режим подписей (сдвиг и поворот)</span>
                       <kbd>Ctrl / Shift</kbd><span>Добавить / убрать из выделения</span>
                       <kbd>Space</kbd><span>Панорама (удерживать)</span>
@@ -174,58 +183,58 @@
                     <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
                   </svg>
                 </button>
-                <div class="display-options-wrap" style="position: relative; display: inline-flex; align-items: center;">
+                <div class="display-options-wrap">
                   <button id="btn-display-options" type="button" class="btn btn-ghost btn-sm" aria-haspopup="true" aria-expanded="false" title="Настройка отображаемых подписей и сетки">
                     Слои ▾
                   </button>
-                  <div id="display-options-popover" class="display-options-popover" role="dialog" aria-label="Отображаемые элементы" hidden style="position: absolute; bottom: calc(100% + 8px); right: 0; min-width: 245px; padding: 10px 12px; border-radius: 8px; background: var(--surface, var(--canvas-bg, #ffffff)); color: var(--text-primary, #0f172a); border: 1px solid var(--border-subtle, rgba(148,163,184,0.35)); box-shadow: 0 10px 28px rgba(15,23,42,0.18); z-index: 60; font-size: 12.5px;">
-                    <div style="display: flex; flex-direction: column; gap: 7px;">
-                      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--border-subtle, rgba(148,163,184,0.28));">
-                        <span style="font-weight: 600; font-size: 12px;">Отображение</span>
-                        <div style="display: inline-flex; gap: 4px;">
-                          <button id="btn-display-all" type="button" class="btn btn-ghost btn-sm" style="padding: 2px 6px; font-size: 11px;">Всё</button>
-                          <button id="btn-display-min" type="button" class="btn btn-ghost btn-sm" style="padding: 2px 6px; font-size: 11px;">Минимум</button>
+                  <div id="display-options-popover" class="display-options-popover" role="dialog" aria-label="Отображаемые элементы" hidden>
+                    <div class="display-options-list">
+                      <div class="display-options-head">
+                        <span class="display-options-title">Отображение</span>
+                        <div class="display-options-actions">
+                          <button id="btn-display-all" type="button" class="btn btn-ghost btn-sm display-options-preset-btn">Всё</button>
+                          <button id="btn-display-min" type="button" class="btn btn-ghost btn-sm display-options-preset-btn">Минимум</button>
                         </div>
                       </div>
-                      <label style="display: flex; align-items: center; gap: 7px; cursor: pointer;">
+                      <label class="display-options-row">
                         <input type="checkbox" data-display-opt="autoZoom" checked />
                         <span>Скрывать детали при отдалении</span>
                       </label>
-                      <div style="height: 1px; background: var(--border-subtle, rgba(148,163,184,0.22)); margin: 1px 0;"></div>
-                      <label style="display: flex; align-items: center; gap: 7px; cursor: pointer;">
+                      <div class="display-options-sep" role="separator"></div>
+                      <label class="display-options-row">
                         <input type="checkbox" data-display-opt="pickets" checked />
                         <span>Пикеты (ПК)</span>
                       </label>
-                      <label style="display: flex; align-items: center; gap: 7px; cursor: pointer;">
+                      <label class="display-options-row">
                         <input type="checkbox" data-display-opt="ordinates" checked />
                         <span>Ординаты (…)</span>
                       </label>
-                      <label style="display: flex; align-items: center; gap: 7px; cursor: pointer;">
+                      <label class="display-options-row">
                         <input type="checkbox" data-display-opt="frogMarks" checked />
                         <span>Марки крестовин (1/11)</span>
                       </label>
-                      <label style="display: flex; align-items: center; gap: 7px; cursor: pointer;">
+                      <label class="display-options-row">
                         <input type="checkbox" data-display-opt="rcNames" checked />
                         <span>Наименования РЦ</span>
                       </label>
-                      <label style="display: flex; align-items: center; gap: 7px; cursor: pointer;">
+                      <label class="display-options-row">
                         <input type="checkbox" data-display-opt="edgeNames" />
                         <span>Наименования рёбер</span>
                       </label>
-                      <label style="display: flex; align-items: center; gap: 7px; cursor: pointer;">
+                      <label class="display-options-row">
                         <input type="checkbox" data-display-opt="edgeLengths" />
                         <span>Длины</span>
                       </label>
-                      <label style="display: flex; align-items: center; gap: 7px; cursor: pointer;">
+                      <label class="display-options-row">
                         <input type="checkbox" data-display-opt="grid" checked />
                         <span>Сетка холста</span>
                       </label>
                     </div>
                   </div>
                 </div>
-                <span aria-hidden="true" style="width: 1px; height: 16px; background: var(--border-subtle, rgba(148,163,184,0.35));"></span>
+                <span class="hud-zoom-divider" aria-hidden="true"></span>
                 <button id="btn-zoom-out" type="button" class="btn btn-ghost btn-icon" title="Отдалить">−</button>
-                <button id="btn-zoom-fit" type="button" class="btn btn-ghost btn-sm">Вместить</button>
+                <button id="btn-zoom-percent" type="button" class="btn btn-ghost btn-sm mono-num hud-zoom-pct" title="Текущий масштаб (клик — 100% / вместить всю схему; также 2×СКМ)">100%</button>
                 <button id="btn-zoom-in" type="button" class="btn btn-ghost btn-icon" title="Приблизить">+</button>
               </div>
             </div>
